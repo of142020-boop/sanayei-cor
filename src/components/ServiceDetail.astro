@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import QuoteRequest from './QuoteRequest.astro';
 import WorkGallery from './WorkGallery.astro';
 import { services } from '../data/services';
+import { serviceGuides } from '../data/service-guides';
 
 interface Props {
   slug: string;
@@ -13,6 +14,7 @@ if (!service) throw new Error(`Unknown service: ${Astro.props.slug}`);
 
 const siteUrl = Astro.site?.origin || 'https://sanayeicor.com';
 const pageUrl = new URL(`/خدماتنا/${service.slug}/`, siteUrl).href;
+const guide = serviceGuides[service.slug];
 const isExhaustInstallation = service.slug === 'تركيب-وتأسيس-شفاطات';
 const isConcreteSaw = service.slug === 'قص-الخرسانة-بالمنشار';
 
@@ -97,6 +99,24 @@ const serviceSchema = {
       </aside>
     </div>
   </section>
+
+  {guide && (
+    <section class="section" aria-labelledby="service-answer-heading">
+      <div class="container split-wide-first">
+        <div class="prose quick-answers">
+          <h2 id="service-answer-heading">{guide.heading}</h2>
+          <p>{guide.answer}</p>
+          <ul>{guide.items.map(item => <li>{item}</li>)}</ul>
+        </div>
+        <aside class="card-muted">
+          <h3>قبل تأكيد الموعد</h3>
+          <p>أرسل صورة الموضع والمقاس والعدد والمنطقة لتحديد نطاق التنفيذ وبنود عرض السعر.</p>
+          <ul>{guide.links.map(link => <li><a class="text-link" href={link.href}>{link.label}</a></li>)}</ul>
+          <a class="btn btn-primary" href="#quote">اطلب مراجعة تفاصيل التنفيذ</a>
+        </aside>
+      </div>
+    </section>
+  )}
 
   <section class="section" id="specs">
     <div class="container">

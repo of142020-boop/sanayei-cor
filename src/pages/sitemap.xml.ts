@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
+import { pageUpdates } from '../data/page-updates';
 
 const DEFAULT_LASTMOD = '2026-11-23';
 
@@ -24,7 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     urls
       .map(path => {
         const loc = new URL(path, origin).href.replaceAll('&', '&amp;');
-        const lastmod = postLastModified.get(path) || DEFAULT_LASTMOD;
+        const lastmod = postLastModified.get(path) || pageUpdates[path] || DEFAULT_LASTMOD;
         return `<url><loc>${loc}</loc><lastmod>${lastmod}</lastmod></url>`;
       })
       .join('') +

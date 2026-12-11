@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-const SITE_LASTMOD = '2026-11-23';
+const SITE_LASTMOD = '2026-12-11';
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = site?.origin || 'https://sanayeicor.com';

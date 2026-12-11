@@ -1007,6 +1007,9 @@ bdi, .num, table td, table th { font-variant-numeric: tabular-nums; }
 .prose strong { color: var(--ink-dark); font-weight: 700; }
 .prose a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
   width: 100%;
   border-collapse: collapse;
   margin: 24px 0;

@@ -26,6 +26,14 @@ const related = [...byTag, ...fallbackPosts].slice(0, 3);
 
 const articleImage = entry.data.image ? new URL(entry.data.image, siteUrl).href : `${siteUrl}/images/social-card.png`;
 const modifiedIso = (entry.data.updatedDate || entry.data.date).toISOString();
+const serviceSlug = entry.data.tags.some(tag => /شفاط/.test(tag))
+  ? 'تركيب-وتأسيس-شفاطات'
+  : entry.data.tags.some(tag => /تزريع/.test(tag))
+    ? 'تزريع-اشاير-حديد'
+    : entry.data.tags.some(tag => /قص/.test(tag))
+      ? 'قص-الخرسانة-بالمنشار'
+      : 'تخريم-خرسانة';
+const serviceHref = `/خدماتنا/${serviceSlug}/`;
 
 const blogPostingSchema = {
   '@type': 'BlogPosting',
@@ -138,7 +146,7 @@ const blogPostingSchema = {
         </p>
         <div class="actions-row">
           <a href="tel:+201271940742" class="btn btn-primary">اتصل الآن <bdi dir="ltr">01271940742</bdi></a>
-          <a href="/#quote" class="btn btn-outline">اطلب تسعيرًا عبر واتساب</a>
+          <a href={`${serviceHref}#quote`} class="btn btn-outline">راجع الخدمة واطلب تسعيرًا</a>
           <a href="/اسعار-الخدمات/" class="btn btn-outline">جدول الأسعار الاسترشادية</a>
         </div>
       </div>

@@ -1,0 +1,23 @@
+<script>
+  // Channel intent only: never include the free-text quote, phone, or address.
+  function trackContact(event: string, channel: string) {
+    const detail = { event, contact_channel: channel, page_path: window.location.pathname };
+    const analyticsWindow = window as typeof window & { dataLayer?: Record<string, unknown>[] };
+    analyticsWindow.dataLayer ??= [];
+    analyticsWindow.dataLayer.push(detail);
+    window.dispatchEvent(new CustomEvent('sanayeicor:contact', { detail }));
+  }
+
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+    const href = link?.getAttribute('href') || '';
+    if (href.startsWith('tel:')) trackContact('contact_click', 'phone');
+    else if (/^https:\/\/wa\.me\//.test(href)) trackContact('contact_click', 'whatsapp');
+  });
+
+  document.addEventListener('submit', (event) => {
+    if (event.target instanceof HTMLFormElement && event.target.id === 'quote-request') {
+      trackContact('quote_request_open', 'whatsapp');
+    }
+  });
+</script>

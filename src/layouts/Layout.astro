@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import { pageUpdates } from '../data/page-updates';
+import ContactEvents from '../components/ContactEvents.astro';
 
 interface FaqItem {
   question: string;
@@ -23,7 +25,7 @@ const {
   canonical,
   ogImage = "/images/social-card.png",
   noindex = false,
-  dateModified = "2026-11-23",
+  dateModified,
   faqs = [],
   extraGraph = [],
 } = Astro.props;
@@ -39,6 +41,9 @@ const socialImage = ogImage.startsWith("/")
   ? ogImage
   : "/images/social-card.png";
 const currentPath = decodeURIComponent(Astro.url.pathname);
+const modifiedDate = dateModified || pageUpdates[currentPath] || '2026-11-23';
+const mainEntity = extraGraph.find(node => node['@type'] === 'Service' || node['@type'] === 'BlogPosting');
+const isArticle = mainEntity?.['@type'] === 'BlogPosting';
 const pathParts = currentPath.split("/").filter(Boolean);
 
 const segmentLabels: Record<string, string> = {
@@ -230,7 +235,8 @@ const graphNodes: Record<string, unknown>[] = [
     name: title,
     description,
     inLanguage: "ar-EG",
-    dateModified,
+    dateModified: modifiedDate,
+    ...(mainEntity?.['@id'] ? { mainEntity: { '@id': mainEntity['@id'] } } : {}),
     isPartOf: { "@id": websiteId },
     about: { "@id": orgId },
     primaryImageOfPage: {
@@ -321,11 +327,12 @@ const navLinks = [
     <!-- Open Graph -->
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
+    {isArticle && <meta property="article:modified_time" content={String(mainEntity?.dateModified)} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={`${siteUrl}${socialImage}`} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={ogImage === '/images/social-card.png' ? '1200' : '1600'} />
+    <meta property="og:image:height" content={ogImage === '/images/social-card.png' ? '630' : '1067'} />
     <meta
       property="og:image:alt"
       content="صنايعي كور — تخريم وقص الخرسانة بالكور دريل والمنشار الماسي"
@@ -611,5 +618,6 @@ const navLinks = [
         }
       });
     </script>
+    <ContactEvents />
   </body>
 </html>
