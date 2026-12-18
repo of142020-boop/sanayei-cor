@@ -38,12 +38,29 @@ const faqs: [string, string][] = [
   ['هل تنفذون قص الخرسانة لفتح أبواب وشبابيك بالمنشار الماسي؟', 'نعم، نوفر منشار الحائط الماسي (Wall Saw) ومنشار السلك الماسي لقص فتحات الأبواب والنوافذ والسلالم باستقامة تامة، ويُحسب السعر بالمتر الطولي لخط القص حسب سُمك الخرسانة.'],
   ['هل تشمل خدماتكم تركيب الشفاطات وعمل فتحة المدخنة معًا؟', 'نعم، ننفذ تركيب شفاط المطبخ والحمام وتأسيس مسار الدكت مع عمل فتحة الكور الدائرية في نفس الزيارة دون كسر السيراميك أو إتلاف الديكور.'],
 ];
+const siteUrl = Astro.site?.origin || 'https://sanayeicor.com';
+
+const videoSchema = {
+  '@type': 'VideoObject',
+  '@id': `${siteUrl}/#promo-video`,
+  name: 'صنايعي كور — فيديو تعريفي لخدمات تخريم وقص الخرسانة بالكور والمنشار الماسي في مصر',
+  description: 'عرض سريع لمدة 58 ثانية لخدمات صنايعي كور: تخريم الخرسانة بالكور دريل بأقطار 1 إلى 12 بوصة، قص الخرسانة بالمنشار الماسي ومنشار السلك، تركيب وتأسيس الشفاطات، وتزريع أشاير الحديد في مصر.',
+  thumbnailUrl: `${siteUrl}/video/sanayeicor-promo-poster.webp`,
+  contentUrl: `${siteUrl}/video/sanayeicor-promo.mp4`,
+  embedUrl: `${siteUrl}/#promo-video`,
+  uploadDate: '2026-12-18T18:00:00+02:00',
+  duration: 'PT58S',
+  inLanguage: 'ar-EG',
+  publisher: { '@id': `${siteUrl}/#organization` },
+};
 ---
 
 <Layout
   title="صنايعي كور | مقاول فتحات كور وتخريم وقص خرسانة 01271940742"
   description="صنايعي كور شركة كور ومقاول فتحات كور وتخريم وقص الخرسانة بالمنشار الماسي في القاهرة والجيزة ومصر: تكييف وغاز وسباكة وشفاطات. اتصل 01271940742."
+  dateModified="2026-12-18"
   faqs={faqs}
+  extraGraph={[videoSchema]}
 >
   <section class="site-hero" aria-labelledby="hero-heading">
     <div class="container hero-grid">
@@ -122,6 +139,45 @@ const faqs: [string, string][] = [
             <span class="text-link">المواصفات والتفاصيل ←</span>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="promo-video" aria-labelledby="promo-video-h">
+    <div class="container promo-video-grid">
+      <div>
+        <span class="section-label">فيديو تعريفي (58 ثانية)</span>
+        <h2 id="promo-video-h">شاهد كيف ننفذ فتحات الكور وقص الخرسانة بدون تكسير</h2>
+        <p class="spaced-copy">
+          جولة سريعة تستعرض معدات التاج الماسي المبرد بالماء (أقطار 1 إلى 12 بوصة)، قص الجدران والأسقف بالمنشار الجداري ومنشار السلك الماسي، تأسيس شفاطات المطابخ والحمامات، وتزريع أشاير الحديد بالإيبوكسي المعتمد.
+        </p>
+        <ul class="bullet-list">
+          <li>لقطات حقيقية لمعدات الكور دريل والمنشار الماسي في مواقع التنفيذ.</li>
+          <li>شرح سريع للتخصصات الأربعة ومعايير السلامة الإنشائية ونطاق التغطية.</li>
+          <li>تواصل مباشر على <bdi dir="ltr">01271940742</bdi> لتأكيد القطر والسعر والموعد.</li>
+        </ul>
+        <div class="actions-row">
+          <a href="tel:+201271940742" class="btn btn-primary">اتصل الآن <bdi dir="ltr">01271940742</bdi></a>
+          <a href="#quote" class="btn btn-outline">اطلب تسعير موقعك ←</a>
+        </div>
+      </div>
+
+      <div class="promo-video-shell">
+        <div class="promo-video-bar">
+          <span>SANAYEI COR · 00:58</span>
+          <span>9:16 HD</span>
+        </div>
+        <video
+          controls
+          preload="none"
+          playsinline
+          poster="/video/sanayeicor-promo-poster.webp"
+          width="540"
+          height="960"
+          aria-label="فيديو تعريفي لخدمات صنايعي كور في تخريم وقص الخرسانة"
+        >
+          <source src="/video/sanayeicor-promo.mp4" type="video/mp4" />
+        </video>
       </div>
     </div>
   </section>

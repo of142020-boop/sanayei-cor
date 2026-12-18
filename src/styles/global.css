@@ -788,6 +788,41 @@ bdi, .num, table td, table th { font-variant-numeric: tabular-nums; }
   line-height: 1.8;
 }
 
+/* Promo Video Section (Flat Industrial Frame) */
+.promo-video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 48px;
+  align-items: center;
+}
+.promo-video-shell {
+  max-width: 360px;
+  width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--ink-dark);
+  overflow: hidden;
+}
+.promo-video-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--brass-light);
+  border-bottom: 1px solid var(--border-dark);
+}
+.promo-video-shell video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  background: var(--ink-dark);
+}
+
 /* Work Gallery */
 .work-gallery-grid {
   display: grid;
@@ -1139,7 +1174,7 @@ section[id], aside[id] { scroll-margin-top: 92px; }
 /* ======= Responsive ======= */
 @media (max-width: 1080px) {
   .nav-phone-link { display: none; }
-  .hero-grid, .split-asymmetric, .split-wide-first, .cta-band-inner {
+  .hero-grid, .split-asymmetric, .split-wide-first, .cta-band-inner, .promo-video-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
